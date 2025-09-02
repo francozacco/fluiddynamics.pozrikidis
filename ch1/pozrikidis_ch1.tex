@@ -1,0 +1,654 @@
+\documentclass[11pt]{article}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{adjustbox}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage[mathscr]{euscript}
+
+\title{\textbf{Solved selected problems of Fluid Dynamics by C. Pozrikidis}}
+\author{Franco Zacco}
+\date{}
+
+\addtolength{\topmargin}{-3cm}
+\addtolength{\textheight}{3cm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\hatr}{\bm{\hat{r}}}
+\newcommand{\hatx}{\bm{\hat{x}}}
+\newcommand{\haty}{\bm{\hat{y}}}
+\newcommand{\hatz}{\bm{\hat{z}}}
+\newcommand{\hatth}{\bm{\hat{\theta}}}
+\newcommand{\hatphi}{\bm{\hat{\phi}}}
+\newcommand{\hatrho}{\bm{\hat{\rho}}}
+\newcommand{\ei}[1]{\vec{\bm{e}}_#1}
+\theoremstyle{definition}
+\newtheorem*{solution*}{Solution}
+\renewcommand*{\proofname}{\textbf{Solution}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{proof}{\textbf{1.4.1}}
+Equation (1.4.8) states the following
+\begin{align*}
+    u_x(x,y,z,t) &= a(y^2 + z^2) + (b + ct)x^3yz + c'e^{dxt}\\
+    u_y(x,y,z,t) &= a(z^2 + x^2) + (b + ct)xy^3z + c'e^{dyt}\\
+    u_z(x,y,z,t) &= a(x^2 + y^2) + (b + ct)xyz^3 + c'e^{dzt}
+\end{align*}
+Then the coefficient $b$ has units of $1/(L^4T)$ because it's multiplied by
+units $L^5$, and hence we get units of $L/T$ after multiplying by $b$.
+\\
+The coefficient $c$ has units of $1/(L^4 T^2)$ because after multiplying by
+$T L^5$ we get the unit $L/T$.
+\\
+The coefficient $c'$ has units of $L/T$. It was originally $c$ but if that were
+the case there wouldn't be a proper unit for $c$.
+\\
+Finally, the units of $d$ must be $1/(LT)$ so the exponent is unitless. 
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.4.2}}
+\begin{itemize}
+\item [(a)] A two-dimensional flow
+\begin{center}
+    \includegraphics[scale=0.3]{ch1-1.4.2-(a).png}
+\end{center}
+\item [(b)] A Swirling flow
+\begin{center}
+    \includegraphics[scale=0.3]{ch1-1.4.2-(b).png}
+\end{center}
+
+\cleardoublepage
+\item [(c)] An Axisymmetric flow
+\begin{center}
+    \includegraphics[scale=0.3]{ch1-1.4.2-(c).png}
+\end{center}
+
+\end{itemize}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.5.1}}
+Let a steady two-dimensional flow with velocity components
+\begin{align*}
+    u_x = \xi x + \eta y \qquad u_y = \eta x - \xi y
+\end{align*}
+Then the units of $\xi$ and $\eta$ must be $1/T$ so when multiplied by $x$ and
+$y$ we get the unit of velocity $L/T$.
+\\
+Now, the trajectory of a point particle is described by the following
+autonomous system of ODEs
+\begin{align*}
+    \dv{X}{t} = \xi X + \eta Y \qquad \dv{Y}{t} = \eta X - \xi Y
+\end{align*}
+Then the coefficient matrix $\bm{A}$ is
+\begin{align*}
+    \bm{A} = \begin{bmatrix}
+        \xi & \eta\\ \eta & -\xi
+    \end{bmatrix}
+\end{align*}
+So, to compute the eigenvalues and eigenvectors of $\bm{A}$ we need to solve
+the following vector equation $(\bm{A} - \lambda\bm{I})\bm{v} = 0$.
+The characteristic polynomial is given by
+\begin{align*}
+    \det\begin{bmatrix}
+        \xi - \lambda & \eta\\ \eta & -\xi - \lambda
+    \end{bmatrix}
+    = (\xi - \lambda)(-\xi - \lambda) - \eta^2
+    = -\xi^2 + \lambda^2 - \eta^2 = 0
+\end{align*}
+So the eigenvalues are
+\begin{align*}
+    \lambda_1,\lambda_2 = \pm \sqrt{\eta^2 + \xi^2}
+\end{align*}
+Next, we compute the eigenvectors by solving the following linear system
+\begin{align*}
+    \begin{bmatrix}
+        \xi \mp \sqrt{\eta^2 + \xi^2} & \eta\\
+        \eta & -\xi \mp \sqrt{\eta^2 + \xi^2}
+    \end{bmatrix}
+    \cdot \begin{bmatrix} v_1 \\[7pt] v_2 \end{bmatrix} = 0
+\end{align*}
+Then the eigenvectors are
+\begin{align*}
+    \bm{v}^{(1)} = \begin{bmatrix}
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}\\ 1
+    \end{bmatrix}
+    \qquad
+    \bm{v}^{(2)} = \begin{bmatrix}
+        \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\\ 1
+    \end{bmatrix}
+\end{align*}
+Where we used that
+\begin{align*}
+    -\frac{\eta}{\xi - \sqrt{\eta^2 + \xi^2}}
+    = \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}
+    \quad\text{and}\quad
+    -\frac{\eta}{\xi + \sqrt{\eta^2 + \xi^2}}
+    = \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}
+\end{align*}
+The solution to the linear system is 
+\begin{align*}
+    \bm{X}(t)
+    &= \alpha_1\bm{v}^{(1)}e^{\lambda_1 t} + \alpha_2\bm{v}^{(2)}e^{\lambda_2 t}
+    = \begin{bmatrix}
+        \alpha_1v^{(1)}_1e^{\lambda_1 t} + \alpha_2v^{(2)}_1e^{\lambda_2 t} \\
+        \alpha_1v^{(1)}_2e^{\lambda_1 t} + \alpha_2v^{(2)}_2e^{\lambda_2 t}
+    \end{bmatrix}
+\end{align*}
+Where the coefficients $\alpha_1$ and $\alpha_2$ are determined by the initial
+conditions
+\begin{align*}
+    \begin{bmatrix} X_0 \\ Y_0 \end{bmatrix}
+    = \begin{bmatrix}
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}\alpha_1
+        + \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\alpha_2\\
+        \alpha_1 + \alpha_2
+    \end{bmatrix} 
+\end{align*}
+So we get the following system of equations
+\begin{align*}
+    \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}\alpha_1
+    + \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\alpha_2 &= X_0
+    \qquad
+    \alpha_1 + \alpha_2 = Y_0
+\end{align*}
+Then using Cramer's rule we get that
+\begin{align*}
+    \alpha_1 &= \frac{\det\begin{bmatrix}
+        X_0 & \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\\
+        Y_0 & 1
+    \end{bmatrix}}
+    {\det\begin{bmatrix}
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}
+        & \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\\
+        1 & 1
+    \end{bmatrix}}
+    = \frac{
+        X_0 - \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}Y_0
+    }{
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}
+        - \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}
+    }\\
+    \alpha_2 &= \frac{\det\begin{bmatrix}
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta} & X_0\\
+        1 & Y_0
+    \end{bmatrix}}
+    {\det\begin{bmatrix}
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}
+        & \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}\\
+        1 & 1
+    \end{bmatrix}}
+    = \frac{
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}Y_0 - X_0
+    }{
+        \frac{\xi + \sqrt{\eta^2 + \xi^2}}{\eta}
+        - \frac{\xi - \sqrt{\eta^2 + \xi^2}}{\eta}
+    }
+\end{align*}
+Therefore
+\begin{align*}
+    \alpha_1 = \frac{\eta X_0 - (\xi - \sqrt{\eta^2 + \xi^2})Y_0}
+    {2\sqrt{\eta^2 + \xi^2}}\quad\text{and}\quad
+    \alpha_2 = \frac{(\xi + \sqrt{\eta^2 + \xi^2})Y_0 - \eta X_0}
+    {2\sqrt{\eta^2 + \xi^2}}
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.5.2}}
+Let a steady three-dimensional linear flow described by the following matrix
+\begin{align*}
+    \bm{A} = \xi\begin{bmatrix}
+        -1 & 0 & 0\\ -3 & -2 & 0 \\ 2 & 1 & 3
+    \end{bmatrix}
+\end{align*}
+Given that the matrix is a lower triangular matrix then the eigenvalues are
+the entries of the diagonal, i.e.
+\begin{align*}
+    \lambda_1 = -\xi \qquad \lambda_2 = -2\xi \qquad \lambda_3 = 3\xi
+\end{align*}
+Next, we compute the eigenvectors by solving the following linear systems
+\begin{align*}
+    \begin{bmatrix}
+        0  & 0 & 0\\
+        -3\xi & -\xi & 0\\
+        2\xi & \xi & 4\xi
+    \end{bmatrix}
+    \cdot \begin{bmatrix} v_1^{(1)} \\ v_2^{(1)} \\ v_3^{(1)}\end{bmatrix} = 0\\
+    \begin{bmatrix}
+        \xi  & 0 & 0\\
+        -3\xi & 0 & 0\\
+        2\xi & \xi & 5\xi
+    \end{bmatrix}
+    \cdot \begin{bmatrix} v_1^{(2)} \\ v_2^{(2)} \\ v_3^{(2)}\end{bmatrix} = 0\\
+    \begin{bmatrix}
+        -4\xi  & 0 & 0\\
+        -3\xi & -5\xi & 0\\
+        2\xi & \xi & 0
+    \end{bmatrix}
+    \cdot \begin{bmatrix} v_1^{(3)} \\ v_2^{(3)} \\ v_3^{(3)}\end{bmatrix} = 0
+\end{align*}
+Solving the system of equations for each one, we get that the eigenvectors
+are
+\begin{align*}
+    \bm{v}^{(1)} = \begin{bmatrix}
+        -1 \\ 3 \\ 0
+    \end{bmatrix}
+    \qquad
+    \bm{v}^{(2)} = \begin{bmatrix}
+        0 \\ -5 \\ 1
+    \end{bmatrix}
+    \qquad
+    \bm{v}^{(3)} = \begin{bmatrix}
+        0 \\ 0 \\ 1
+    \end{bmatrix}
+\end{align*}
+The solution to the linear system is 
+\begin{align*}
+    \bm{X}(t)
+    &= \alpha_1\bm{v}^{(1)}e^{\lambda_1 t} + \alpha_2\bm{v}^{(2)}e^{\lambda_2 t}
+    + \alpha_3\bm{v}^{(3)}e^{\lambda_3 t}
+    = \begin{bmatrix}
+        \alpha_1v^{(1)}_1e^{\lambda_1 t} + \alpha_2v^{(2)}_1e^{\lambda_2 t}
+        + \alpha_3v^{(3)}_1e^{\lambda_3 t}\\
+        \alpha_1v^{(1)}_2e^{\lambda_1 t} + \alpha_2v^{(2)}_2e^{\lambda_2 t}
+        + \alpha_3v^{(3)}_2e^{\lambda_3 t}\\ 
+        \alpha_1v^{(1)}_3e^{\lambda_1 t} + \alpha_2v^{(2)}_3e^{\lambda_2 t}
+        + \alpha_3v^{(3)}_3e^{\lambda_3 t} 
+    \end{bmatrix}
+\end{align*}
+Where the coefficients $\alpha_1$, $\alpha_2$ and $\alpha_3$ are determined by
+the initial conditions
+\begin{align*}
+    \begin{bmatrix} X_0 \\ Y_0 \\ Z_0\end{bmatrix}
+    = \begin{bmatrix}
+        -\alpha_1 \\
+        3\alpha_1 -5\alpha_2 \\
+        \alpha_2 + \alpha_3
+    \end{bmatrix} 
+\end{align*}
+So we get the following system of equations
+\begin{align*}
+    -\alpha_1 &= X_0 \qquad
+    3\alpha_1 -5\alpha_2 = Y_0 \qquad
+    \alpha_2 + \alpha_3 = Z_0
+\end{align*}
+Therefore
+\begin{align*}
+    \alpha_1 = -X_0 \qquad
+    \alpha_2 = -\frac{1}{5}(Y_0 + 3X_0) \qquad
+    \alpha_3 = Z_0 + \frac{1}{5}(Y_0 + 3X_0)
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.5.3}}
+Using the code on \verb|ch1_1.5.3.py| we get the following pathlines
+\begin{center}
+    \includegraphics[scale=0.3]{ch1_1.5.3.png}
+\end{center}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.5.4}}
+Using the code on \verb|ch1_1.5.4.py| we get the following streamlines
+for $t = 1.3~s$
+\begin{center}
+    \includegraphics[scale=0.25]{ch1_1.5.4.png}
+\end{center}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.6.1}}
+If a flow is steady, then the velocity of the flow doesn't depend on time, and
+hence a streamline (tangential points to the velocity vectors) won't change
+in time, then a material line liying at a streamline at a certain time will
+remain on the streamline at any time because the streamline doesn't change
+with time.
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.6.3}}
+Let a two-dimensional flow with velocity components
+\begin{align*}
+    u_x(x,y,t) = \xi(t)(2x + 3y) \qquad u_y(x,y,t) = \xi(t)(-x -2y)
+\end{align*}
+where $\xi(t)$ is a function of time. The four time-dependent parameters $a$,
+$b$, $c$ and $d$ are
+\begin{align*}
+    a = 2\xi(t) \quad b = -\xi(t) \quad c = 3\xi(t) \quad d = -2\xi(t)
+\end{align*}
+Thus
+\begin{align*}
+    \bm{B} = \xi(t)\begin{bmatrix}
+        2 & -1 \\
+        3 & -2
+    \end{bmatrix}
+\end{align*}
+Carrying out the decomposition shown in equation (1.6.48), we find that
+\begin{align*}
+    \bm{B} = \xi(t)\bigg(
+    \frac{1}{2}\begin{bmatrix}
+        0 & -4 \\
+        2 & 0
+    \end{bmatrix}
+    + \frac{1}{2}\begin{bmatrix}
+        4 & 2 \\
+        2 & -4
+    \end{bmatrix}
+    + \frac{1}{2}\begin{bmatrix}
+        0 & 0 \\
+        0 & 0
+    \end{bmatrix}
+    \bigg)
+\end{align*}
+Using equations (1.6.49) and (1.6.50), we find that the rate of rotation and
+rate of expansion are given by
+\begin{align*}
+    \Omega = \frac{1}{2}(b - c) = -2\xi(t) \qquad \alpha = a + d = 0
+\end{align*}
+The symmetric matrix $\bm{E}$ defined in equation (1.6.51) is given by the
+second term on the right-hand side of $\bm{B}$ 
+\begin{align*}
+    \bm{E} = \xi(t)\begin{bmatrix}
+        2 & 1 \\
+        1 & -2
+    \end{bmatrix}
+\end{align*}
+The eigenvalues of $\bm{E}$ are found by setting the determinant of the
+following matrix to zero
+\begin{align*}
+    \bm{E} -\lambda \bm{I} = \xi(t)\begin{bmatrix}
+        2 -\lambda & 1 \\
+        1 & -2 - \lambda
+    \end{bmatrix}
+\end{align*}
+Hence
+\begin{align*}
+    \det(\bm{E} -\lambda \bm{I}) 
+    = (2 - \lambda)(-2-\lambda) - 1
+    = \lambda^2 - 5
+\end{align*}
+So the roots of this equation are
+\begin{align*}
+    \lambda = \pm\sqrt{5}
+\end{align*}
+Either one of these values can be identified with the rate of extension,
+$G$, as indicated by equation (1.6.58).
+\\
+Now, to find the eigenvectors we need to solve the following system of
+equations
+\begin{align*}
+    \begin{bmatrix}
+        2 \mp \sqrt{5} & 1 \\
+        1 & -2 \mp \sqrt{5}
+    \end{bmatrix}
+    \cdot
+    \begin{bmatrix}
+        w_x \\ w_y
+    \end{bmatrix}
+    = \begin{bmatrix}
+        0 \\ 0
+    \end{bmatrix}
+\end{align*}
+The two scalar equations comprising this system are identical so using the
+first one we find that
+\begin{align*}
+    (2 \mp \sqrt{5})w_x + w_y &= 0\\
+    \frac{w_y}{w_x} &= -2 \pm \sqrt{5}
+\end{align*}
+Therefore we obtain that
+\begin{align*}
+    \beta = \arctan(-2 \pm \sqrt{5})
+\end{align*}
+Knowing the values of $\Omega, \alpha, G$ and $\beta$ we got the decomposition
+of the two-dimensional flow.
+
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.7.1}}
+From equation (1.7.7) we know that
+\begin{align*}
+    c^{(k)} &= f_k\\
+    a^{(k)}(x_{k+1} - x_{k})^2 + b^{(k)}(x_{k+1} - x_k) + c^{(k)} &= f_{k+1}
+\end{align*}
+Hence
+\begin{align*}
+    a^{(k)}h_k^2 + b^{(k)}h_k + f_k &= f_{k+1}\\
+    a^{(k)} &= \frac{f_{k + 1} - f_k - b^{(k)}h_k}{h_k^2}
+\end{align*}
+Where we used that $c^{(k)} = f_k$ and we renamed $x_{k+1} - x_k = h_k$.
+Also, we have that
+\begin{align*}
+    a^{(k)}(x_{k-1} - x_{k})^2 + b^{(k)}(x_{k-1} - x_k) + c^{(k)} &= f_{k+1}\\
+    a^{(k)}h_{k-1}^2 - b^{(k)}h_{k-1} + f_k &= f_{k-1}
+\end{align*}
+Where $x_{k} - x_{k-1} = h_{k-1}$. Then, replacing
+\begin{align*}
+    \frac{f_{k + 1} - f_k - b^{(k)}h_k}{h_k^2}\cdot h_{k-1}^2 - b^{(k)}h_{k-1}
+    + f_k &= f_{k-1}\\
+    (f_{k + 1} - f_k - b^{(k)}h_k) h_{k-1}^2 - b^{(k)}h_{k-1}h_k^2
+    &= f_{k-1}h_k^2 - f_kh_k^2\\
+    -b^{(k)}(h_kh_{k-1}^2 + h_{k-1}h_k^2)
+    &= f_{k-1}h_k^2 - f_kh_k^2 - f_{k + 1}h_{k-1}^2 + f_kh_{k-1}^2\\
+    b^{(k)} &= -\frac{f_{k-1}h_k^2 - f_kh_k^2 - f_{k + 1}h_{k-1}^2 + f_kh_{k-1}^2}
+    {h_kh_{k-1}^2 + h_{k-1}h_k^2}\\
+    b^{(k)} &= -\frac{h_{k-1}h_k(
+        \frac{f_{k-1}h_k}{h_{k-1}} - \frac{f_kh_k}{h_{k-1}}
+        - \frac{f_{k + 1}h_{k-1}}{h_k} + \frac{f_kh_{k-1}}{h_k}
+    )}
+    {h_kh_{k-1}(h_{k-1} + h_k)}\\
+    b^{(k)} &= -\frac{
+        h_k\frac{f_{k-1}- f_k}{h_{k-1}} + h_{k-1}\frac{f_k - f_{k + 1}}{h_k}
+    }
+    {h_{k-1} + h_k}\\
+    b^{(k)} &= \frac{
+        h_k\frac{f_k - f_{k-1}}{h_{k-1}} + h_{k-1}\frac{f_{k + 1} - f_k}{h_k}
+    }
+    {h_{k-1} + h_k}
+\end{align*}
+On the other hand, replacing $b^{(c)}$ we get that
+\begin{align*}
+    a^{(k)} &= \frac{f_{k + 1} - f_k 
+    - \frac{
+        h_k\frac{f_k - f_{k-1}}{h_{k-1}} + h_{k-1}\frac{f_{k + 1} - f_k}{h_k}
+    }{h_{k-1} + h_k}\cdot h_k
+    }{h_k^2}\\
+    h_k^2a^{(k)} &=
+    \frac{
+        f_{k + 1}(h_{k-1} + h_k) - f_k(h_{k-1} + h_k) 
+        -h_k^2\frac{f_k - f_{k-1}}{h_{k-1}} - h_{k-1}(f_{k + 1} - f_k)
+    }{h_{k-1} + h_k}\\
+    h_k^2a^{(k)} &=
+    \frac{
+        f_{k + 1}h_k - f_kh_k -h_k^2\frac{f_k - f_{k-1}}{h_{k-1}}
+    }{h_{k-1} + h_k}\\
+    a^{(k)} &=
+    \frac{
+        \frac{f_{k + 1} - f_k}{h_k} -\frac{f_k - f_{k-1}}{h_{k-1}}
+    }{h_{k-1} + h_k}
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.7.2}}
+We know that
+\begin{align*}
+    c^{(k)} &= f_k\\
+    a^{(k)}(x_{k+1} - x_{k})^2 + b^{(k)}(x_{k+1} - x_k) + c^{(k)} &= f_{k+1}
+\end{align*}
+Hence
+\begin{align*}
+    a^{(k)}h_k^2 + b^{(k)}h_k + f_k &= f_{k+1}\\
+    a^{(k)} &= \frac{f_{k + 1} - f_k - b^{(k)}h_k}{h_k^2}
+\end{align*}
+Where we used that $c^{(k)} = f_k$ and we renamed $h_k = x_{k+1} - x_k$.
+\\
+On the other hand, forward interpolation states that
+\begin{align*}
+    P_2^{(k)}(x_{k+2}) = a^{(k)}(x_{k+2} - x_{k})^2
+    + b^{(k)}(x_{k+2} - x_{k}) + c^{(k)} = f_{k+2}
+\end{align*}
+So, defining $h_{k+1} = x_{k+2} - x_{k+1}$ we get that
+\begin{align*}
+    a^{(k)}(h_k + h_{k+1})^2 + b^{(k)}(h_k + h_{k+1}) + c^{(k)} &= f_{k+2}
+\end{align*}
+Then replacing we have that
+\begin{align*}
+    &\frac{f_{k + 1} - f_k - b^{(k)}h_k}{h_k^2}\cdot(h_k^2 + 2h_kh_{k+1} +h_{k+1}^2)
+    + b^{(k)}(h_k + h_{k+1}) + f_k = f_{k+2}\\
+    %
+    &(f_{k + 1} - f_k - b^{(k)}h_k)(h_k^2 + 2h_kh_{k+1} +h_{k+1}^2)
+    + b^{(k)}h_k^3 + b^{(k)}h_k^2h_{k+1} = (f_{k+2} - f_k)h_k^2 \\
+    %
+    &(f_{k + 1} - f_k)(h_k + h_{k+1})^2
+    - b^{(k)}h_k^3 - 2b^{(k)}h_k^2h_{k+1} - b^{(k)}h_kh_{k+1}^2 + b^{(k)}h_k^3\\
+    &\quad + b^{(k)}h_k^2h_{k+1} = (f_{k+2} - f_k)h_k^2 \\
+    %
+    &(f_{k + 1} - f_k)(h_k + h_{k+1})^2
+    - b^{(k)}h_k^2h_{k+1} - b^{(k)}h_kh_{k+1}^2 = (f_{k+2} - f_k)h_k^2
+\end{align*}
+Hence
+\begin{align*}
+    - b^{(k)}h_kh_{k+1}(h_k + h_{k+1})
+    &= (f_{k+2} - f_k)h_k^2 - (f_{k + 1} - f_k)(h_k + h_{k+1})^2\\
+    b^{(k)}
+    &= \frac{(f_{k + 1} - f_k)(h_k + h_{k+1})^2 - (f_{k+2} - f_k)h_k^2}
+    {h_kh_{k+1}(h_k + h_{k+1})}
+\end{align*}
+Finally, we replace back $b^{(k)}$ to determine $a^{(k)}$ as follows
+\begin{align*}
+    a^{(k)} &= \frac{1}{h_k^2}\bigg(
+        f_{k + 1} - f_k
+        - \frac{(f_{k + 1} - f_k)(h_k + h_{k+1})^2 - (f_{k+2} - f_k)h_k^2}
+        {h_{k+1}(h_k + h_{k+1})}
+    \bigg)\\
+    h_k^2 a^{(k)} &= 
+    \frac{f_{k+1}h_{k+1}(h_k + h_{k+1}) - f_kh_{k+1}(h_k + h_{k+1})
+    -(f_{k + 1} - f_k)(h_k + h_{k+1})^2 + (f_{k+2} - f_k)h_k^2}
+    {h_{k+1}(h_k + h_{k+1})}\\
+    h_k^2 a^{(k)} &= 
+    \frac{-f_{k+1}h_k^2 - f_{k+1}h_kh_{k+1} + f_kh_kh_{k+1} + f_{k+2}h_k^2}
+    {h_{k+1}(h_k + h_{k+1})}\\
+    a^{(k)} &= 
+    \frac{f_{k+2}-f_{k+1} + \frac{(f_k- f_{k+1})h_{k+1}}{h_k}}
+    {h_{k+1}(h_k + h_{k+1})}\\
+    a^{(k)} &= 
+    \frac{\frac{f_{k+2}-f_{k+1}}{h_{k+1}} - \frac{f_{k+1} - f_k}{h_k}}
+    {h_k + h_{k+1}}
+\end{align*}
+Therefore, the simplified expressions for when $h_k = h_{k+1} = h$ are
+\begin{align*}
+    b^{(k)}
+    &= \frac{4(f_{k + 1} - f_k)h^2 - (f_{k+2} - f_k)h^2}
+    {2h^3}
+    = \frac{4f_{k+1} - 3f_k - f_{k+2}}{2h}
+\end{align*}
+And
+\begin{align*}
+    a^{(k)} &= \frac{\frac{f_{k+2}-f_{k+1}}{h} - \frac{f_{k+1} - f_k}{h}}{2h}
+    = \frac{f_{k+2} - 2f_{k+1} + f_k}{2h^2}
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.7.3}}
+Following the same steps as in the bilinear interpolation method, there are
+eight interpolation conditions that ensures the trilinear function reproduces
+the neighboring grid values:
+\begin{align*}
+    \Pi^{k_x, k_y, k_z}(x_{k_x}, y_{k_y}, z_{k_z}) &= f(x_{k_x}, y_{k_y}, z_{k_z})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x + 1}, y_{k_y}, z_{k_z}) &= f(x_{k_x + 1}, y_{k_y}, z_{k_z})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x}, y_{k_y + 1}, z_{k_z}) &= f(x_{k_x}, y_{k_y + 1}, z_{k_z})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x}, y_{k_y}, z_{k_z + 1}) &= f(x_{k_x}, y_{k_y}, z_{k_z + 1})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x + 1}, y_{k_y + 1}, z_{k_z}) &= f(x_{k_x + 1}, y_{k_y + 1}, z_{k_z})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x + 1}, y_{k_y}, z_{k_z + 1}) &= f(x_{k_x + 1}, y_{k_y}, z_{k_z + 1})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x}, y_{k_y + 1}, z_{k_z + 1}) &= f(x_{k_x}, y_{k_y + 1}, z_{k_z + 1})\\
+    \Pi^{k_x, k_y, k_z}(x_{k_x + 1}, y_{k_y + 1}, z_{k_z + 1}) &= f(x_{k_x + 1}, y_{k_y + 1}, z_{k_z + 1})
+\end{align*}
+For the trilinear interpolation, there are three distinguised properties
+\begin{itemize}
+    \item [1.] For a fixed $y,z$, call it $y_0,z_0$, the function
+    $\Pi^{k_x, k_y, k_z}(x, y_0, z_0)$ varies linearly with respect to $x$.
+    \item [2.] For a fixed $x,z$, call it $x_0,z_0$, the function
+    $\Pi^{k_x, k_y, k_z}(x_0, y, z_0)$ varies linearly with respect to $y$.
+    \item [3.] For a fixed $x,y$, call it $x_0,y_0$, the function
+    $\Pi^{k_x, k_y, k_z}(x_0, y_0, z)$ varies linearly with respect to $z$.
+\end{itemize}
+So the trilinear function has the functional form
+\begin{align*}
+    &\Pi^{k_x, k_y, k_z}(x, y, z) =\\
+    &\quad= (a_{x}^{k_x, k_y, k_z}x + b_{x}^{k_x, k_y, k_z})
+    (a_{y}^{k_x, k_y, k_z}y + b_{y}^{k_x, k_y, k_z})
+    (a_{z}^{k_x, k_y, k_z}z + b_{z}^{k_x, k_y, k_z})
+\end{align*}
+To evaluate for the constants, we use the eight interpolation conditions,
+obtaining
+\begin{align*}
+    &\Pi^{k_x, k_y, k_z}(x, y, z) =\\
+    &\quad= w_{000}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x}, y_{k_y}, z_{k_z})
+    + w_{100}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x + 1}, y_{k_y}, z_{k_z}) + \\
+    &\qquad+ w_{010}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x}, y_{k_y + 1}, z_{k_z})
+    + w_{001}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x}, y_{k_y}, z_{k_z + 1}) + \\
+    &\qquad+ w_{110}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x + 1}, y_{k_y + 1}, z_{k_z})
+    + w_{101}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x + 1}, y_{k_y}, z_{k_z + 1}) + \\
+    &\qquad+ w_{011}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x}, y_{k_y + 1}, z_{k_z + 1})
+    + w_{111}^{k_x, k_y, k_z}(x, y, z)f(x_{k_x + 1}, y_{k_y + 1}, z_{k_z + 1})
+\end{align*}
+where
+\begin{align*}
+    w_{000}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{000}}{A}
+    & w_{100}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{100}}{A}\\
+    w_{010}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{010}}{A}
+    & w_{001}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{001}}{A}\\
+    w_{110}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{110}}{A}
+    & w_{101}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{101}}{A}\\
+    w_{011}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{011}}{A}
+    & w_{111}^{k_x, k_y, k_z}(x, y, z) &= \frac{A_{111}}{A}
+\end{align*}
+In this case, the numerators are the volumes of the four sub-cubes given by
+\begin{align*}
+    A_{000} &= (x_{k_x + 1} - x)(y_{k_y + 1} - y)(z_{k_z + 1} - z)
+    & A_{100} &= (x - x_{k_x})(y_{k_y + 1} - y)(z_{k_z + 1} - z)\\
+    A_{010} &= (x_{k_x + 1} - x)(y - y_{k_y})(z_{k_z + 1} - z)
+    & A_{001} &= (x_{k_x + 1} - x)(y_{k_y + 1} - y)(z - z_{k_z})\\
+    A_{110} &= (x - x_{k_x})(y - y_{k_y})(z_{k_z + 1} - z)
+    & A_{101} &= (x - x_{k_x})(y_{k_y + 1} - y)(z - z_{k_z})\\
+    A_{011} &= (x_{k_x + 1} - x)(y - y_{k_y})(z - z_{k_z})
+    & A_{111} &= (x - x_{k_x})(y - y_{k_y})(z - z_{k_z})
+\end{align*}
+And $A$ is the volume of the interpolation cube
+\begin{align*}
+    A &= A_{000} + A_{100} + A_{010} + A_{001} + A_{110} + A_{101} + A_{011}
+    + A_{111}\\
+    &= (x_{k_x + 1} - x_{k_x})(y_{k_y + 1} - y_{k_y})(z_{k_z + 1} - z_{k_z})
+\end{align*}
+\end{proof}
+\begin{proof}{\textbf{1.7.4}}
+Executing the code on \verb|ch_1.7.4.py| we get the following interpolated
+velocity field
+\begin{center}
+    \includegraphics[scale=0.23]{ch1_1.7.4.png}
+\end{center}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.7.5}}
+Executing the code on \verb|ch_1.7.5.py| we get the following streamlines for
+interpolated points 
+\begin{center}
+    \includegraphics[scale=0.23]{ch1_1.7.5.png}
+\end{center}
+\end{proof}
+\end{document}
